@@ -1,6 +1,7 @@
 import './style/App.css';
 import './style/main.scss';
 import React, {useEffect, useState} from "react";
+import {useNavigate} from "react-router-dom";
 import {HeaderNav} from './layout/HeaderNav';
 import {SideNav} from "./layout/SideNav";
 import {ContentStage} from "./layout/ContentStage";
@@ -17,14 +18,13 @@ export default function App() {
     const serverCookie = cookies.get(serverAddressCookie)
 
     // state
+    const navigate = useNavigate();
     let [isLoggedIn, setIsLoggedIn] = useState(false)
+
     useEffect(() => {
-        if (serverCookie) {
-            setIsLoggedIn(true)
-        } else if (window.location.pathname !== '/login') {
-            window.location = '/login'
-        }
-    }, [serverCookie, setIsLoggedIn, isLoggedIn])
+        if (serverCookie) setIsLoggedIn(true)
+        else if (window.location.pathname !== '/login') navigate('/login')
+    }, [serverCookie, setIsLoggedIn, navigate])
 
     return (
         <div className="App">
