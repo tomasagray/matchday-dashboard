@@ -24,6 +24,21 @@ export default defineConfig({
     build: {
         outDir: 'build', // Output directory for build files
         sourcemap: true, // Generate source maps for debugging
+        rolldownOptions: {
+            output: {
+                codeSplitting: {
+                    groups: [
+                        {
+                            name: 'large-chunks',
+                            test: /node_modules/,
+                            minSize: 100000,
+                            maxSize: 250000,
+                            priority: 10,
+                        },
+                    ],
+                },
+            },
+        }
     },
 
     // Plugins

@@ -14,12 +14,32 @@ import {useDispatch} from "react-redux";
 import {SoftLoadImage} from "../../components/SoftLoadImage";
 import {AddEditCompetitionWizard} from "./AddEditCompetitionWizard";
 import {MoreButton} from "../../components/MoreButton";
+import {NoneTile} from "../../components/NoneTile";
 
+
+const MAX_EVENTS = 6
+const placeholderUrl = '/img/default_competition_poster.png'
+
+const getEventTiles = (isSuccess, events) => {
+    if (isSuccess && events && events.pages && events.pages.length > 0 && events.pages[0].matches) {
+        let eventTiles = Object.values(events?.pages[0].matches)
+            .slice(0, MAX_EVENTS)
+            .map(event => <EventTile event={event}/>)
+        // add 'more' button
+        if (eventTiles.length >= MAX_EVENTS)
+            eventTiles.push(
+                <Link to={`/competitions/competition/${competitionId}/events`}>
+                    <MoreButton/>
+                </Link>
+            )
+        return eventTiles
+    }
+
+    // wrap in an array for ContentBar
+    return [<NoneTile/>]
+}
 
 export const CompetitionDetails = () => {
-
-    const MAX_EVENTS = 6
-    const placeholderUrl = '/img/default_competition_poster.png'
 
     // handlers
     const onClickEditButton = (e) => {
@@ -88,25 +108,12 @@ export const CompetitionDetails = () => {
     ])
 
     // components
-    let eventTiles =
-        isEventsSuccess && events ?
-            Object.values(events?.pages[0].matches)
-                .slice(0, MAX_EVENTS)
-                .map(event => <EventTile event={event}/>) :
-            []
-    // add 'more' button
-    if (eventTiles.length >= MAX_EVENTS)
-        eventTiles.push(
-            <Link to={`/competitions/competition/${competitionId}/events`}>
-                <MoreButton/>
-            </Link>
-        )
-
+    let eventTiles = getEventTiles(isEventsSuccess, events)
     let teamTiles =
-        isTeamsSuccess && teams ?
+        isTeamsSuccess && teams && teams.teams ?
             Object.values(teams?.teams).map(
                 team => <TeamTile team={team} key={team.id}/>
-            ) : []
+            ) : <NoneTile/>
 
     return (
         <>

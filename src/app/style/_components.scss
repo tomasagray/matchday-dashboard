@@ -312,8 +312,9 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 3rem 2rem;
-      height: 30vh;
+      min-height: 30vh;
+      height: fit-content;
+      max-height: 55vh;
       overflow: hidden;
     }
 

@@ -713,6 +713,10 @@ option:hover {
   border-radius: 50%;
 }
 
+.dimmed {
+    color: #666;
+}
+
 .Competition-tile {
   padding: 1rem;
   border: 1px solid transparent;
@@ -834,10 +838,10 @@ option:hover {
   Layers (z-index values)
  */
 .Edit-wizard-container {
-  margin: -3rem -2rem;
   display: flex;
   flex-direction: row;
   height: 100%;
+    width: 100%;
 }
 .Edit-wizard-container .Edit-wizard-menu {
   width: 180px;
@@ -2434,8 +2438,9 @@ option:hover {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 3rem 2rem;
-  height: 30vh;
+    min-height: 30vh;
+    height: fit-content;
+    max-height: 55vh;
   overflow: hidden;
 }
 .Modal-container .Modal .Modal-footer {

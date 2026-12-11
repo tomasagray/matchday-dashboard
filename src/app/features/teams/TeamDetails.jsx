@@ -15,6 +15,7 @@ import {useDispatch} from "react-redux";
 import {beginEditingTeam} from "../../slices/teamSlice";
 import {AddEditTeamWizard} from "./AddEditTeamWizard";
 import {MoreButton} from "../../components/MoreButton";
+import {NoneTile} from "../../components/NoneTile";
 
 
 export const TeamDetails = () => {
@@ -33,7 +34,7 @@ export const TeamDetails = () => {
     }
 
     const getMatchTiles = _ => {
-        if (isMatchesSuccess && matches) {
+        if (isMatchesSuccess && matches && matches.pages.length > 0 && matches.pages[0].matches) {
             let tiles = Object.values(matches?.pages[0].matches)
                 .slice(0, MATCH_TILE_LIM)
                 .map(match => <EventTile event={match} key={match['eventId']}/>)
@@ -45,7 +46,7 @@ export const TeamDetails = () => {
                 )
             return tiles
         }
-        return []
+        return [<NoneTile/>]
     }
 
     // state
@@ -109,7 +110,7 @@ export const TeamDetails = () => {
                 Object.values(competitions).map(
                     competition => <CompetitionTile competition={competition} key={competition.id}/>
                 ) :
-                null
+                <NoneTile/>
 
     setBackgroundImage('none')
     return (
