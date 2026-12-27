@@ -9,7 +9,6 @@ import properties from "../../properties";
 
 export const ServerConnect = (props) => {
 
-
     // handlers
     const onUpdateServerAddress = (e) => {
         let url = e.target.value

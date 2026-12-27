@@ -1,6 +1,9 @@
+@use "../colors";
+@use "../mixins";
 @use "../variables";
 
-.Login-container {
+
+.Connection-container {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -8,7 +11,7 @@
   height: 100%;
   transform: translateX(calc((#{variables.$navigationSquare} / 2) * -1));
 
-  .Login-form-container {
+  .Connection-form-container {
     display: flex;
     align-items: center;
     flex-direction: column;
@@ -17,7 +20,7 @@
       margin-bottom: 2rem;
     }
 
-    .Login-form {
+    .Connection-form {
       label {
         display: block;
         margin-bottom: .5rem;
@@ -44,6 +47,70 @@
 
     img {
       visibility: hidden;
+    }
+  }
+}
+
+.Login-form-container {
+  display: flex;
+  flex-direction: column;
+
+  .Login-form {
+    display: flex;
+    flex-direction: column;
+    margin: 1rem;
+
+    input[type=text] {
+      margin-bottom: 1rem;
+    }
+
+    .Remember-me-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 1rem;
+      padding: 1rem;
+
+      &:hover {
+        cursor: pointer;
+      }
+
+      input[type=checkbox] {
+        margin-right: .75rem;
+      }
+    }
+
+    .Login-button {
+      @include mixins.button;
+    }
+
+    input[disabled] {
+      cursor: wait;
+    }
+  }
+
+  &.logging-in {
+    .Remember-me-container, .Login-button {
+      cursor: wait !important;
+    }
+  }
+
+  .Reconnect-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 1rem;
+
+    font-size: x-small;
+
+    a {
+      color: colors.$linkUnderline;
+      cursor: pointer;
+    }
+
+    .Server-address {
+      color: colors.$mediumFontColor;
+      font-style: italic;
     }
   }
 }
