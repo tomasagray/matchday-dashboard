@@ -5,14 +5,14 @@ export const adminApiSlice = apiSlice.injectEndpoints({
     endpoints: builder => {
         return ({
             fetchSettings: builder.query({
-                query: () => '/settings',
+                query: () => '/admin/settings',
                 transformResponse: (response) => response['settings'],
                 providesTags: [settingsTag],
             }),
             updateSettings: builder.mutation({
                 query: (settings) => ({
-                    url: '/settings/update',
-                    method: 'POST',
+                    url: '/admin/settings',
+                    method: 'PATCH',
                     headers: JsonHeaders,
                     body: settings,
                 }),
@@ -24,19 +24,19 @@ export const adminApiSlice = apiSlice.injectEndpoints({
             }),
             generateSanityReport: builder.mutation({
                 query: () => ({
-                    url: '/sanity-report/generate/json',
+                    url: '/admin/sanity-report/generate/json',
                     method: 'GET',
                 }),
             }),
             attemptAutoHeal: builder.mutation({
                 query: (reportId) => ({
-                    url: `/sanity-report/auto-heal?reportId=${reportId}`,
+                    url: `/admin/sanity-report/auto-heal?reportId=${reportId}`,
                     method: 'POST',
                     headers: JsonHeaders,
                 })
             }),
             getAllRestorePoints: builder.query({
-                query: () => '/system/restore-points/all',
+                query: () => '/admin/system/restore-points/all',
                 transformResponse: response => {
                     let {_embedded: embedded} = response
                     if (embedded) {
@@ -49,14 +49,14 @@ export const adminApiSlice = apiSlice.injectEndpoints({
             }),
             createRestorePoint: builder.mutation({
                 query: () => ({
-                    url: '/system/restore-points/create',
+                    url: '/admin/system/restore-points/create',
                     method: 'POST'
                 }),
                 invalidatesTags: [restorePointTag],
             }),
             restoreSystem: builder.mutation({
                 query: (restorePointId) => ({
-                    url: '/system/restore-points/restore',
+                    url: '/admin/system/restore-points/restore',
                     method: 'POST',
                     body: JSON.stringify(restorePointId),
                     headers: JsonHeaders,
@@ -65,17 +65,17 @@ export const adminApiSlice = apiSlice.injectEndpoints({
             }),
             deleteRestorePoint: builder.mutation({
                 query: (restorePointId) => ({
-                    url: `/system/restore-points/${restorePointId}/delete`,
+                    url: `/admin/system/restore-points/${restorePointId}`,
                     method: 'DELETE',
                 }),
                 invalidatesTags: [restorePointTag],
             }),
             dehydrateSystem: builder.query({
-                query: () => '/system/dehydrate'
+                query: () => '/admin/system/dehydration'
             }),
             rehydrateSystem: builder.mutation({
                 query: (systemImage) => ({
-                    url: '/system/rehydrate',
+                    url: '/admin/system/rehydration',
                     method: 'POST',
                     headers: JsonHeaders,
                     body: systemImage,

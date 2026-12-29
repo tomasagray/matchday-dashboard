@@ -4,7 +4,7 @@ export const patternKitTemplateApiSlice = apiSlice.injectEndpoints({
     endpoints: builder => {
         return {
             getAllTemplates: builder.query({
-                query: () => '/pattern-kit-templates/all',
+                query: () => '/admin/data-sources/pattern-kit-templates',
                 transformResponse(result) {
                     let {_embedded: embedded} = result
                     let {templates} = embedded
@@ -12,7 +12,7 @@ export const patternKitTemplateApiSlice = apiSlice.injectEndpoints({
                 }
             }),
             getTemplateForType: builder.query({
-                query: (type) => `/pattern-kit-templates/type/${type}`,
+                query: (type) => `/admin/data-sources/pattern-kit-templates/type/${type}`,
             })
         }
     }

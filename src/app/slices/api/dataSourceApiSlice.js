@@ -9,7 +9,7 @@ export const dataSourceApiSlice = apiSlice.injectEndpoints({
     endpoints: builder => {
         return {
             getAllDataSources: builder.query({
-                query: () => '/data-sources/all',
+                query: () => '/admin/data-sources',
                 transformResponse: (response) => {
                     let {_embedded} = response
                     let {data_source} = _embedded
@@ -19,7 +19,7 @@ export const dataSourceApiSlice = apiSlice.injectEndpoints({
                 providesTags: [dataSourceTag],
             }),
             getDataSourcesForPlugin: builder.query({
-                query: (pluginId) => ({url: `/data-sources/plugin/${pluginId}`}),
+                query: (pluginId) => ({url: `/admin/data-sources/for-plugin/${pluginId}`}),
                 transformResponse: (response) => {
                     let {_embedded} = response
                     if (_embedded) {
@@ -34,7 +34,7 @@ export const dataSourceApiSlice = apiSlice.injectEndpoints({
             }),
             addDataSource: builder.mutation({
                 query: (dataSource) => ({
-                    url: '/data-sources/data-source/add',
+                    url: '/admin/data-sources/data-source',
                     method: 'POST',
                     headers: JsonHeaders,
                     body: dataSource,
@@ -43,7 +43,7 @@ export const dataSourceApiSlice = apiSlice.injectEndpoints({
             }),
             updateDataSource: builder.mutation({
                 query: dataSource => ({
-                    url: `/data-sources/data-source/${dataSource.dataSourceId}/update`,
+                    url: `/admin/data-sources/data-source`,
                     method: 'PATCH',
                     headers: JsonHeaders,
                     body: dataSource,
@@ -54,22 +54,22 @@ export const dataSourceApiSlice = apiSlice.injectEndpoints({
             }),
             deleteDataSource: builder.mutation({
                 query: dataSourceId => ({
-                    url: `/data-sources/data-source/${dataSourceId}/delete`,
+                    url: `/admin/data-sources/data-source/${dataSourceId}`,
                     method: 'DELETE',
                 }),
                 invalidatesTags: [dataSourceTag]
             }),
             toggleDataSource: builder.mutation({
                 query: q => ({
-                    url: `/data-sources/data-source/${q.id}/status?enabled=${q.enabled}`,
+                    url: `/admin/data-sources/data-source/${q.id}/status?enabled=${q.enabled}`,
                     method: 'PATCH',
                 }),
                 invalidatesTags: [dataSourceTag]
             }),
             toggleFlared: builder.mutation({
                 query: q => ({
-                    url: `/data-sources/data-source/${q.id}/use-flaresolverr?enabled=${q.flared}`,
-                    method: 'PATCH',
+                    url: `/admin/data-sources/data-source/${q.id}/use-flaresolverr?enabled=${q.flared}`,
+                    method: 'POST',
                 }),
                 invalidatesTags: [dataSourceTag]
             }),

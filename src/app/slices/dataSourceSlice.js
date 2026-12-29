@@ -22,7 +22,8 @@ const initialNewDataSource = {
     dataSourceJson: {
         value: null,
         valid: false,
-    }
+    },
+    patternKits: [],
 }
 
 const isFieldValid = (payload) => {

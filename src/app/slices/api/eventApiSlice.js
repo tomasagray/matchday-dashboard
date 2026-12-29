@@ -85,7 +85,7 @@ export const eventApiSlice = apiSlice.injectEndpoints({
         }),
         updateMatch: builder.mutation({
             query: match => ({
-                url: '/matches/match/update',
+                url: '/matches/match',
                 method: 'PATCH',
                 headers: JsonHeaders,
                 body: match,

@@ -17,7 +17,7 @@ export const videoStreamApiSlice = apiSlice.injectEndpoints({
             }),
             deleteStreamsForSource: builder.mutation({
                 query: ({videoSourceId}) => ({
-                    url: `/video/stream/${videoSourceId}/delete-streams`,
+                    url: `/video/stream/${videoSourceId}`,
                     headers: JsonHeaders,
                     method: 'DELETE',
                 }),
@@ -39,7 +39,7 @@ export const videoStreamApiSlice = apiSlice.injectEndpoints({
             }),
             deleteStream: builder.mutation({
                 query: ({videoFileId}) => ({
-                    url: `/video/stream/${videoFileId}/delete-stream`,
+                    url: `/video/stream/${videoFileId}/stream`,
                     headers: JsonHeaders,
                     method: 'DELETE',
                 }),

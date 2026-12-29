@@ -30,7 +30,7 @@ export const competitionApiSlice = apiSlice.injectEndpoints({
         }),
         addNewCompetition: builder.mutation({
             query: (competition) => ({
-                url: '/competitions/competition/add',
+                url: '/competitions/competition',
                 method: 'POST',
                 headers: JsonHeaders,
                 body: competition,
@@ -40,7 +40,7 @@ export const competitionApiSlice = apiSlice.injectEndpoints({
         updateCompetition: builder.mutation({
             query: (competition) =>
                 ({
-                    url: `/competitions/competition/update`,
+                    url: `/competitions/competition`,
                     method: 'PATCH',
                     headers: JsonHeaders,
                     body: competition,
@@ -49,7 +49,7 @@ export const competitionApiSlice = apiSlice.injectEndpoints({
         }),
         addCompetitionEmblem: builder.mutation({
             query: emblem => ({
-                url: `/competitions/competition/${emblem.entityId}/emblem/add`,
+                url: `/competitions/competition/${emblem.entityId}/artwork/emblem`,
                 method: 'POST',
                 body: emblem.formData,
             }),
@@ -57,7 +57,7 @@ export const competitionApiSlice = apiSlice.injectEndpoints({
         }),
         addCompetitionFanart: builder.mutation({
             query: fanart => ({
-                url: `/competitions/competition/${fanart.entityId}/fanart/add`,
+                url: `/competitions/competition/${fanart.entityId}/artwork/fanart`,
                 method: 'POST',
                 body: fanart.formData,
             }),
@@ -65,7 +65,7 @@ export const competitionApiSlice = apiSlice.injectEndpoints({
         }),
         deleteCompetitionEmblem: builder.mutation({
             query: req => ({
-                url: `/competitions/competition/${req.entityId}/emblem/${req.artwork.id}/remove`,
+                url: `/competitions/competition/${req.entityId}/artwork/emblem/${req.artwork.id}`,
                 method: 'DELETE',
             }),
             invalidatesTags: [competitionTag],
@@ -76,7 +76,7 @@ export const competitionApiSlice = apiSlice.injectEndpoints({
         }),
         deleteCompetitionFanart: builder.mutation({
             query: req => ({
-                url: `/competitions/competition/${req.entityId}/fanart/${req.artwork.id}/remove`,
+                url: `/competitions/competition/${req.entityId}/artwork/fanart/${req.artwork.id}`,
                 method: 'DELETE',
             }),
             invalidatesTags: [competitionTag],
@@ -87,7 +87,7 @@ export const competitionApiSlice = apiSlice.injectEndpoints({
         }),
         deleteCompetition: builder.mutation({
             query: competitionId => ({
-                url: `/competitions/competition/${competitionId}/delete`,
+                url: `/competitions/competition/${competitionId}`,
                 method: 'DELETE',
             }),
             invalidatesTags: [competitionTag, eventTag],

@@ -46,7 +46,7 @@ export const DataSourceDisplay = (props) => {
     const dispatch = useDispatch()
 
     const comparePatternKits = (a, b) => sortMode === SORT_PKID ? a.id - b.id
-        : getClassName(a.clazz).localeCompare(getClassName(b.clazz))
+        : getClassName(a.clazz)?.localeCompare(getClassName(b.clazz))
     const groupPatternKits = (patternKits) => {
         // make a mutable copy
         let _patternKits = [...patternKits]
@@ -106,7 +106,7 @@ export const DataSourceDisplay = (props) => {
         let isPluginIdValid = isValidUuid(dataSource.pluginId)
         let isTitleValid = dataSource.title !== ''
         let isBaseUriValid = isValidUrl(dataSource.baseUri)
-        let isPatternKitsValid = dataSource.patternKits.reduce((isValid, patternKit) => {
+        let isPatternKitsValid = dataSource?.patternKits?.reduce((isValid, patternKit) => {
             let _template = templates.find(template => template.type === patternKit.clazz)
             let isClazzValid = clazzPattern.test(patternKit.clazz)
             let isPatternValid = patternKit.pattern !== ''
@@ -187,8 +187,10 @@ export const DataSourceDisplay = (props) => {
         setShowResetModal(false)
     }
     const onSaveDataSource = async () => {
-        console.log('updating data source', dataSource.dataSourceId)
+        console.log('updating data source', dataSource['dataSourceId'])
+
         await updateDataSource(dataSource)
+
         console.log('... data source updated')
         setIsEditable(false)
     }
@@ -218,10 +220,12 @@ export const DataSourceDisplay = (props) => {
     const onAddPatternKit = () => {
         let updatedDataSource = {
             ...dataSource,
-            patternKits: [
-                ...dataSource.patternKits,
-                newPatternKit,
-            ]
+            patternKits: dataSource.patternKits ?
+                [
+                    ...dataSource.patternKits,
+                    newPatternKit,
+                ] :
+                [newPatternKit]
         }
         dispatch(dataSourceUpdated({id: dataSourceId, changes: updatedDataSource}))
         onHideAddPatternKitModal()
@@ -598,12 +602,15 @@ export const DataSourceDisplay = (props) => {
                             />
                             <h3 style={{marginRight: '2rem'}}>Pattern Kits</h3>
                         </div>
-                        <button className="Small-button"
-                                style={{margin: 0}}
-                                onClick={onShowAddPatternKitModal}
-                                disabled={isUpdating}>
-                            Add Pattern Kit...
-                        </button>
+                        {
+                            isEditable ?
+                                <button className="Small-button"
+                                        style={{margin: 0}}
+                                        onClick={onShowAddPatternKitModal}
+                                        disabled={isUpdating}>
+                                    Add Pattern Kit...
+                                </button> : null
+                        }
                     </div>
                     <div className={"Pattern-kit-type-header"}>
                         <div style={{

@@ -7,7 +7,7 @@ import store from "../../store";
 export const fileServerPluginApiSlice = apiSlice.injectEndpoints({
     endpoints: builder => ({
         getAllFileServerPlugins: builder.query({
-            query: () => '/file-servers/all',
+            query: () => '/admin/file-servers',
             providesTags: [fileServerPluginTag],
             transformResponse: (response) => {
                 let {_embedded} = response
@@ -20,12 +20,12 @@ export const fileServerPluginApiSlice = apiSlice.injectEndpoints({
             }
         }),
         getFileServerPlugin: builder.query({
-            query: pluginId => `/file-servers/file-server/${pluginId}`,
+            query: pluginId => `/admin/file-servers/file-server/${pluginId}`,
             providesTags: [fileServerPluginTag],
         }),
         enableFileServerPlugin: builder.mutation({
             query: (pluginId) => ({
-                url: `/file-servers/file-server/${pluginId}/enable`,
+                url: `/admin/file-servers/file-server/${pluginId}/enable`,
                 method: 'POST',
                 headers: JsonHeaders,
             }),
@@ -33,7 +33,7 @@ export const fileServerPluginApiSlice = apiSlice.injectEndpoints({
         }),
         disableFileServerPlugin: builder.mutation({
             query: pluginId => ({
-                url: `/file-servers/file-server/${pluginId}/disable`,
+                url: `/admin/file-servers/file-server/${pluginId}/disable`,
                 method: 'POST',
                 headers: JsonHeaders,
             }),
