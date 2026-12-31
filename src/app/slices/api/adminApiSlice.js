@@ -82,14 +82,17 @@ export const adminApiSlice = apiSlice.injectEndpoints({
                 }),
                 invalidatesTags: [tagTypes],  // all tags
             }),
+            getSupportedLogLevels: builder.query({
+                query: () => '/admin/logging/supported-levels'
+            }),
             getLogLevel: builder.query({
-                query: () => '/actuator/loggers/net.tomasbot.matchday',
+                query: () => '/admin/logging/level',
                 providesTags: [logLevelTag],
             }),
             setLogLevel: builder.mutation({
                 query: (level) => ({
-                    url: '/actuator/loggers/net.tomasbot.matchday',
-                    method: 'POST',
+                    url: '/admin/logging/level',
+                    method: 'PATCH',
                     headers: JsonHeaders,
                     body: level,
                 }),
@@ -111,6 +114,7 @@ export const {
     useDeleteRestorePointMutation,
     useLazyDehydrateSystemQuery,
     useRehydrateSystemMutation,
+    useGetSupportedLogLevelsQuery,
     useGetLogLevelQuery,
     useSetLogLevelMutation,
 } = adminApiSlice
