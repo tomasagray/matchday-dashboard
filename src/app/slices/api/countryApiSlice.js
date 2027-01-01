@@ -4,7 +4,7 @@ export const countryApiSlice = apiSlice.injectEndpoints({
     endpoints: builder => {
         return ({
             fetchAllCountries: builder.query({
-                query: () => '/countries/all',
+                query: () => '/countries',
                 transformResponse: (response) => {
                     let {_embedded} = response
                     if (_embedded) {

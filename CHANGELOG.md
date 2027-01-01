@@ -7,6 +7,18 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased] - (upcoming changes)
 
+## [0.7.0] - 2026-12-31
+
+### Added
+
+- Add login form, users capability
+
+### Fixed
+
+- Updated API URLs
+- Timeout on initial server connection
+- Minor bug squashing
+
 ## [0.6.9] - 2026-08-07
 
 ### Added

@@ -5,16 +5,18 @@ import {serverAddressCookie} from "./constants";
 const version = import.meta.env.VITE_APP_VERSION
 const minimumServerVersion = '0.4.0'
 const apiVersion = 'v1'
-const websocketRoot = `/api/${apiVersion}/ws`
-const websocketUrl = websocketRoot + '/stomp'
-const cookies = new Cookies()
-const serverCookie = cookies.get(serverAddressCookie)
+const websocketUrl = '/ws/stomp'
+
+export const serverCookie = new Cookies().get(serverAddressCookie)
 
 const printHeader = _ => {
+    if (!serverCookie) return
+
     console.log(
-        '---\n',
+        ' ---\n',
         `Ⓜ Matchday Dashboard v${version} © Tomás Gray\n`,
-        '[note] minimum dashboard requirements:\n',
+        `Connected to: ${serverCookie} \n`,
+        '[note] minimum requirements:\n',
         `  ⦿ server version: ${minimumServerVersion}\n`,
         `  ⦿ API version: ${apiVersion}\n`,
         '---'
@@ -26,7 +28,6 @@ export const properties = {
     minimumServerVersion,
     primaryColor: '#6e86ff',
     baseUrl: serverCookie,
-    websocketRoot,
     websocketUrl: `${serverCookie}${websocketUrl}`,
 }
 

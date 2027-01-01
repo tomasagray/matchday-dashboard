@@ -1,14 +1,19 @@
 import {Link} from "react-router-dom";
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import {FloatingMenu} from "../components/FloatingMenu";
 import {MenuItem} from "../components/MenuItem";
-import Modal, {Footer, Header} from "../components/Modal";
+import Modal, {Body, Footer, Header} from "../components/Modal";
 import {CancelButton} from "../components/controls/CancelButton";
-import Cookies from "universal-cookie";
-import {serverAddressCookie} from "../constants";
-import properties from "../properties";
+import properties, {serverCookie} from "../properties";
 import {StompSessionProvider} from "react-stomp-hooks";
 import {VpnControl} from "../features/admin/VpnControl";
+import {useSelector} from "react-redux";
+import {selectIsLoggedIn, setIsLoggedIn, setUserData} from "../slices/securitySlice";
+import store from "../store";
+import {useLogoutMutation} from "../slices/api/securityApiSlice";
+import {toast} from "react-toastify";
+import {getToastMessage} from "../utils";
+import {WarningMessage} from "../components/WarningMessage";
 
 export const HeaderNav = () => {
 
@@ -18,25 +23,45 @@ export const HeaderNav = () => {
         e.preventDefault()
         setIsMenuHidden(false)
     }
-    const setAdminMenuHidden = () => {
-        setIsMenuHidden(true)
-    }
+    const setAdminMenuHidden = () => setIsMenuHidden(true)
     const onShowLogoutModal = () => {
         setAdminMenuHidden()
         setIsLogoutModalShown(true)
     }
-    const onLogout = () => {
-        cookies.remove(serverAddressCookie)
+    const onLogout = async () => {
+        console.log('Logging out...')
         setIsLogoutModalShown(false)
-        window.location = '/login'
+
+        await logout()
+
+        store.dispatch(setUserData({}))
+        store.dispatch(setIsLoggedIn(false))
+        window.location.assign('/login')
     }
 
-    let cookies = new Cookies()
+    const [logout, {
+        isSuccess: isLogoutSuccess,
+        isError: isLogoutError,
+        error: logoutError
+    }] = useLogoutMutation()
+
+    useEffect(() => {
+        if (isLogoutSuccess)
+            toast('You are now logged out.')
+
+        if (isLogoutError) {
+            let msg = 'Error when logging out: ' + getToastMessage(logoutError)
+            toast.error(msg)
+        }
+    }, [isLogoutSuccess, isLogoutError, logoutError]);
+
+    // state
     let [isMenuHidden, setIsMenuHidden] = useState(true)
     let [isLogoutModalShown, setIsLogoutModalShown] = useState(false)
+    let isLoggedIn = useSelector(state => selectIsLoggedIn(state))
 
     return (
-        <StompSessionProvider url={properties.websocketUrl}>
+        <StompSessionProvider url={properties.websocketUrl} enabled={isLoggedIn}>
             <header className="App-header">
                 <nav className="Main-nav">
                     <div className="Home-wrapper">
@@ -98,6 +123,14 @@ export const HeaderNav = () => {
                     <Header onHide={() => setIsLogoutModalShown(false)}>
                         Sign out?
                     </Header>
+                    <Body>
+                        <WarningMessage style={{margin: '0 2rem', width: 'revert'}}>
+                            <p style={{fontSize: 'medium'}}>
+                                You are about to disconnect from<br/>
+                                <span style={{color: '#888'}}>{serverCookie}</span>
+                            </p>
+                        </WarningMessage>
+                    </Body>
                     <Footer>
                         <CancelButton onClick={() => setIsLogoutModalShown(false)}/>
                         <button className="Small-button" onClick={onLogout}>

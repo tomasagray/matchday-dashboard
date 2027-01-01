@@ -713,6 +713,10 @@ option:hover {
   border-radius: 50%;
 }
 
+.dimmed {
+  color: #666;
+}
+
 .Competition-tile {
   padding: 1rem;
   border: 1px solid transparent;
@@ -834,10 +838,10 @@ option:hover {
   Layers (z-index values)
  */
 .Edit-wizard-container {
-  margin: -3rem -2rem;
   display: flex;
   flex-direction: row;
   height: 100%;
+  width: 100%;
 }
 .Edit-wizard-container .Edit-wizard-menu {
   width: 180px;
@@ -2008,7 +2012,7 @@ option:hover {
   overflow-y: scroll;
 }
 
-.Login-container {
+.Connection-container {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -2016,15 +2020,15 @@ option:hover {
   height: 100%;
   transform: translateX(calc(5rem / 2 * -1));
 }
-.Login-container .Login-form-container {
+.Connection-container .Connection-form-container {
   display: flex;
   align-items: center;
   flex-direction: column;
 }
-.Login-container .Login-form-container > img {
+.Connection-container .Connection-form-container > img {
   margin-bottom: 2rem;
 }
-.Login-container .Login-form-container .Login-form label {
+.Connection-container .Connection-form-container .Connection-form label {
   display: block;
   margin-bottom: 0.5rem;
 }
@@ -2046,6 +2050,77 @@ option:hover {
 }
 .Connect-button:disabled img {
   visibility: hidden;
+}
+
+.Login-form-container {
+  display: flex;
+  flex-direction: column;
+}
+.Login-form-container .Login-form {
+  display: flex;
+  flex-direction: column;
+  margin: 1rem;
+}
+.Login-form-container .Login-form input[type=text] {
+  margin-bottom: 1rem;
+}
+.Login-form-container .Login-form .Remember-me-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1rem;
+  padding: 1rem;
+}
+.Login-form-container .Login-form .Remember-me-container:hover {
+  cursor: pointer;
+}
+.Login-form-container .Login-form .Remember-me-container input[type=checkbox] {
+  margin-right: 0.75rem;
+}
+.Login-form-container .Login-form .Login-button {
+  margin: auto 0.5rem;
+  padding: 0.5rem 1.2rem;
+  border: 2px solid #666;
+  border-radius: 0.4em;
+  background-color: #222;
+  color: whitesmoke;
+  letter-spacing: 0.1em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+}
+.Login-form-container .Login-form .Login-button[disabled] {
+  cursor: not-allowed;
+  background-color: #222;
+  color: #666;
+  border-color: #666;
+}
+.Login-form-container .Login-form .Login-button:hover:not([disabled]) {
+  color: whitesmoke;
+  border-color: rgba(255, 255, 255, 0.4);
+  background-color: rgba(255, 255, 255, 0.4);
+}
+.Login-form-container .Login-form input[disabled] {
+  cursor: wait;
+}
+.Login-form-container.logging-in .Remember-me-container, .Login-form-container.logging-in .Login-button {
+  cursor: wait !important;
+}
+.Login-form-container .Reconnect-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1rem;
+  font-size: x-small;
+}
+.Login-form-container .Reconnect-container a {
+  color: rgba(180, 180, 180, 0.5);
+  cursor: pointer;
+}
+.Login-form-container .Reconnect-container .Server-address {
+  color: #aaa;
+  font-style: italic;
 }
 
 .Refresh-container {
@@ -2362,9 +2437,6 @@ option:hover {
   width: 30rem;
   min-width: 350px;
 }
-.Message > img {
-  height: 8em;
-}
 .Message .Message-description-container {
   padding: 0 3em;
 }
@@ -2415,7 +2487,7 @@ option:hover {
   margin: 5rem;
   min-width: 50%;
   width: 60rem;
-  max-height: 50rem;
+  max-height: 40rem;
   height: 50%;
   background-color: #282c34;
   border: 1px solid #666;
@@ -2434,9 +2506,9 @@ option:hover {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 3rem 2rem;
-  height: 30vh;
+  max-height: 30vh;
   overflow: hidden;
+  padding: 3rem;
 }
 .Modal-container .Modal .Modal-footer {
   border-top: 1px solid #666;

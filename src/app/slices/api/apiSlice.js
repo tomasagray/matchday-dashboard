@@ -1,5 +1,7 @@
 import {createApi, fetchBaseQuery} from "@reduxjs/toolkit/query/react"
 import properties from "../../properties"
+import {JsonHeaders} from "../../constants";
+
 
 const {baseUrl} = properties
 
@@ -36,8 +38,48 @@ export const tagTypes = [
     vpnStatusTag,
 ]
 
+const SAFE_METHODS = [
+    'GET',
+    'HEAD',
+    'OPTIONS',
+    'TRACE'
+]
+
+
 export const apiSlice = createApi({
-    baseQuery: fetchBaseQuery({baseUrl}),
+    baseQuery: fetchBaseQuery({
+        baseUrl,
+        credentials: 'include',
+        prepareHeaders: (headers, {arg, getState}) => {
+
+            // extract request method
+            const method = (
+                typeof arg === 'string' ? 'GET' : arg.method ?? 'GET'
+            ).toUpperCase()
+
+            // CSRF-protected HTTP methods
+            if (!SAFE_METHODS.includes(method)) {
+                const {security} = getState()
+                const {csrfData: data} = security
+
+                if (data?.headerName && data?.token)
+                    headers.set(data.headerName, data.token)
+            }
+
+            return headers
+        },
+    }),
     tagTypes,
-    endpoints: () => ({})
+    endpoints: (builder) => ({
+        getServerInfo: builder.query({
+            query: (url) => ({
+                url,
+                headers: JsonHeaders,
+            }),
+        }),
+    })
 })
+
+export const {
+    useLazyGetServerInfoQuery
+} = apiSlice

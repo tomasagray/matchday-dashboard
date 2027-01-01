@@ -3,15 +3,17 @@ import Cookies from "universal-cookie";
 import {ServerConnect} from "./ServerConnect";
 import {serverAddressCookie} from "../../constants";
 import {Navigate} from "react-router-dom";
+import {LoginForm} from "./LoginForm";
 
-export const LoginPage = () => {
+export const ConnectionPage = () => {
 
     const cookies = new Cookies()
+
     // handlers
     const onConnectToServer = (serverAddress) => {
         cookies.set(serverAddressCookie, serverAddress, {path: '/'})
         setServerCookie(cookies.get(serverAddressCookie))
-        window.location = '/'
+        window.location.assign('/login')
     }
 
     // state
@@ -19,17 +21,17 @@ export const LoginPage = () => {
 
     // components
     return (
-        <div className="Login-container">
-            <div className="Login-form-container">
+        <div className="Connection-container">
+            <div className="Connection-form-container">
                 <img
                     width={512}
                     src={'/img/title/title_1024.png'}
                     alt="Matchday"
                 />
-                <div className="Login-form">
+                <div className="Connection-form">
                     {
                         serverCookie ?
-                            <Navigate to="/" replace/> :
+                            <LoginForm/> :
                             <ServerConnect onConnect={onConnectToServer}/>
                     }
                 </div>

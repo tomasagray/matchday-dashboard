@@ -19,7 +19,7 @@ const getSnapshotRequest = (refreshParams) => {
 export const dataSourcePluginApiSlice = apiSlice.injectEndpoints({
     endpoints: builder => ({
         getAllDataSourcePlugins: builder.query({
-            query: () => '/data-source-plugins/all',
+            query: () => '/admin/data-source-plugins',
             providesTags: [dataSourcePluginTag],
             transformResponse: (response) => {
                 let {_embedded} = response
@@ -32,15 +32,15 @@ export const dataSourcePluginApiSlice = apiSlice.injectEndpoints({
             }
         }),
         getDataSourcePlugin: builder.query({
-            query: pluginId => `/data-source-plugins/plugin/${pluginId}`,
+            query: pluginId => `/admin/data-source-plugins/plugin/${pluginId}`,
             providesTags: [dataSourcePluginTag],
         }),
         enableDataSourcePlugin: builder.mutation({
             query: pluginId => ({
-                url: `/data-source-plugins/plugin/${pluginId}/enable`,
+                url: `/admin/data-source-plugins/plugin/${pluginId}/enable`,
                 method: 'POST',
                 headers: {
-                    Accept: 'application/json',
+                    'Accept': 'application/json',
                     'Content-Type': 'application/json'
                 },
             }),
@@ -48,10 +48,10 @@ export const dataSourcePluginApiSlice = apiSlice.injectEndpoints({
         }),
         disableDataSourcePlugin: builder.mutation({
             query: pluginId => ({
-                url: `/data-source-plugins/plugin/${pluginId}/disable`,
+                url: `/admin/data-source-plugins/plugin/${pluginId}/disable`,
                 method: 'POST',
                 headers: {
-                    Accept: 'application/json',
+                    'Accept': 'application/json',
                     'Content-Type': 'application/json'
                 },
             }),
@@ -59,7 +59,7 @@ export const dataSourcePluginApiSlice = apiSlice.injectEndpoints({
         }),
         refreshAllDataSourcePlugins: builder.mutation({
             query: refreshQuery => ({
-                url: '/data-sources/refresh/all',
+                url: '/admin/data-sources/refresh',
                 method: 'POST',
                 headers: JsonHeaders,
                 body: getSnapshotRequest(refreshQuery),
@@ -68,7 +68,7 @@ export const dataSourcePluginApiSlice = apiSlice.injectEndpoints({
         }),
         refreshDataSourcesOnUrl: builder.mutation({
             query: url => ({
-                url: '/data-sources/refresh/on-url',
+                url: '/admin/data-sources/refresh/on-url',
                 method: 'POST',
                 headers: JsonHeaders,
                 body: {url}

@@ -6,7 +6,7 @@ import {JsonHeaders} from "../../constants";
 export const fileServerUserApiSlice = apiSlice.injectEndpoints({
     endpoints: builder => ({
         getFileServerUsers: builder.query({
-            query: (pluginId) => `/file-server-users/users/file-server/${pluginId}`,
+            query: (pluginId) => `/admin/file-servers/users/of-server/${pluginId}`,
             providesTags: [fileServerUserTag],
             transformResponse: (response) => {
                 let {_embedded} = response
@@ -18,7 +18,7 @@ export const fileServerUserApiSlice = apiSlice.injectEndpoints({
             }
         }),
         getUser: builder.query({
-            query: userId => `/file-server-users/user/${userId}`,
+            query: userId => `/admin/file-servers/users/user/${userId}`,
             providesTags: (result, error, arg) => [{type: fileServerUserTag, id: arg}],
             transformResponse: (response) => {
                 let {_embedded} = response
@@ -31,7 +31,7 @@ export const fileServerUserApiSlice = apiSlice.injectEndpoints({
         }),
         loginUser: builder.mutation({
             query: user => ({
-                url: `/file-server-users/login`,
+                url: `/admin/file-servers/users/login`,
                 method: 'POST',
                 headers: JsonHeaders,
                 body: user,
@@ -44,7 +44,7 @@ export const fileServerUserApiSlice = apiSlice.injectEndpoints({
         }),
         uploadCredentials: builder.mutation({
             query: (body) => ({
-                url: `/file-server-users/user/login-with-cookies`,
+                url: `/admin/file-servers/users/user/login-with-cookies`,
                 method: 'POST',
                 body,
             }),
@@ -52,7 +52,7 @@ export const fileServerUserApiSlice = apiSlice.injectEndpoints({
         }),
         logoutUser: builder.mutation({
             query: userId => ({
-                url: `/file-server-users/user/${userId}/logout`,
+                url: `/admin/file-servers/users/user/${userId}/logout`,
                 method: 'POST',
                 headers: JsonHeaders,
             }),
@@ -64,7 +64,7 @@ export const fileServerUserApiSlice = apiSlice.injectEndpoints({
         }),
         reloginUser: builder.mutation({
             query: (userId) => ({
-                url: `/file-server-users/user/${userId}/relogin`,
+                url: `/admin/file-servers/users/user/${userId}/relogin`,
                 method: 'POST',
                 headers: JsonHeaders,
             }),
@@ -72,7 +72,7 @@ export const fileServerUserApiSlice = apiSlice.injectEndpoints({
         }),
         deleteUser: builder.mutation({
             query: (userId) => ({
-                url: `/file-server-users/user/${userId}/delete`,
+                url: `/admin/file-servers/users/user/${userId}/delete`,
                 method: 'DELETE',
                 headers: JsonHeaders,
             }),
@@ -85,7 +85,7 @@ export const fileServerUserApiSlice = apiSlice.injectEndpoints({
             }
         }),
         getUserBandwidth: builder.query({
-            query: userId => `/file-server-users/user/${userId}/bandwidth`,
+            query: userId => `/admin/file-servers/users/user/${userId}/bandwidth`,
         }),
     })
 })

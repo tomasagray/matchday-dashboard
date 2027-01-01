@@ -8,7 +8,7 @@ export const videoSourceApiSlice = apiSlice.injectEndpoints({
     endpoints: builder => {
         return ({
             fetchVideoSourcesForEvent: builder.query({
-                query: (eventId) => `/events/event/${eventId}/video`,
+                query: (eventId) => `/video/event/${eventId}/video-sources`,
                 providesTags: [videoSourceTag],
                 transformResponse: (response) => {
                     let sources = response['_embedded']['video-sources']

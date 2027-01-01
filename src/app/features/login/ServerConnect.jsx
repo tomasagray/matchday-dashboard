@@ -1,14 +1,13 @@
 import React, {useEffect, useRef, useState} from "react";
 import {SmallSpinner} from "../../components/Spinner";
-import {compareVersions, isValidUrl} from "../../utils";
-import {useFetch} from "../../hooks/useFetch";
+import {compareVersions, getToastMessage, isValidUrl} from "../../utils";
 import {toast} from "react-toastify";
 import {useCaptureEnterPressed} from "../../hooks/useCaptureEnterPressed";
 import properties from "../../properties";
+import {useLazyGetServerInfoQuery} from "../../slices/api/apiSlice";
 
 
 export const ServerConnect = (props) => {
-
 
     // handlers
     const onUpdateServerAddress = (e) => {
@@ -18,7 +17,8 @@ export const ServerConnect = (props) => {
     }
     const onConnectToServer = async () => {
         let connectAddress = serverAddress + '/info'
-        console.log('connecting to server', connectAddress)
+        console.log('connecting to server:', connectAddress)
+
         await fetchData(connectAddress)
     }
 
@@ -36,26 +36,26 @@ export const ServerConnect = (props) => {
         isSuccess,
         isError,
         error
-    }] = useFetch()
+    }] = useLazyGetServerInfoQuery()
+
     useCaptureEnterPressed({
         ref: addressRef,
         action: onConnectToServer,
         isFocused: isAddressFocused,
     })
 
-
     useEffect(() => {
         const minVersion = properties.minimumServerVersion
         if (isSuccess) {
             if (compareVersions(data.version, minVersion) >= 0) {
                 console.log('version is sufficient', data.version)
+                onConnect && onConnect(serverAddress)
             } else {
                 toast.error(`Server version [${data.version}] is insufficient! Requires at least ${minVersion}`)
             }
-            onConnect && onConnect(serverAddress)
         }
         if (isError) {
-            let msg = 'Could not connect: ' + error
+            let msg = 'Could not connect: ' + getToastMessage(error)
             toast.error(msg)
         }
     }, [data, isLoading, isSuccess, isError, error, onConnect, serverAddress])

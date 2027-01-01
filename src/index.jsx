@@ -20,7 +20,7 @@ import {FileServerPluginList} from "./app/features/file-servers/FileServerPlugin
 import {FileServerUserList} from "./app/features/file-servers/FileServerUserList";
 import {EventDetails} from "./app/features/events/EventDetails";
 import {LatestEventsPage} from "./app/features/events/LatestEventsPage";
-import {LoginPage} from "./app/features/login/LoginPage";
+import {ConnectionPage} from "./app/features/login/ConnectionPage";
 import {SanityReportDisplay} from "./app/features/admin/SanityReportDisplay";
 import {Backup} from "./app/features/admin/Backup";
 import {About} from "./app/features/admin/About";
@@ -36,7 +36,7 @@ root.render(
             <BrowserRouter>
                 <Routes>
                     <Route path="/" element={<App/>}>
-                        <Route path="login" element={<LoginPage/>}/>
+                        <Route path="login" element={<ConnectionPage/>}/>
                         {/* Top bar nav */}
                         <Route path="search" element={<Search/>}/>
                         <Route path="alerts" element={<Alerts/>}/>

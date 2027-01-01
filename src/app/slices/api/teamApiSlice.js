@@ -43,7 +43,7 @@ export const teamApiSlice = apiSlice.injectEndpoints({
         }),
         addNewTeam: builder.mutation({
             query: (team) => ({
-                url: '/teams/team/add',
+                url: '/teams/team',
                 method: 'POST',
                 headers: JsonHeaders,
                 body: team,
@@ -53,7 +53,7 @@ export const teamApiSlice = apiSlice.injectEndpoints({
         }),
         updateTeam: builder.mutation({
             query: (team) => ({
-                url: `/teams/team/update`,
+                url: `/teams/team`,
                 method: 'PATCH',
                 headers: JsonHeaders,
                 body: team,
@@ -62,7 +62,7 @@ export const teamApiSlice = apiSlice.injectEndpoints({
         }),
         addTeamEmblem: builder.mutation({
             query: emblem => ({
-                url: `/teams/team/${emblem.entityId}/emblem/add`,
+                url: `/teams/team/${emblem.entityId}/artwork/emblem`,
                 method: 'POST',
                 body: emblem.formData,
             }),
@@ -70,7 +70,7 @@ export const teamApiSlice = apiSlice.injectEndpoints({
         }),
         addTeamFanart: builder.mutation({
             query: fanart => ({
-                url: `/teams/team/${fanart.entityId}/fanart/add`,
+                url: `/teams/team/${fanart.entityId}/artwork/fanart`,
                 method: 'POST',
                 body: fanart.formData,
             }),
@@ -78,7 +78,7 @@ export const teamApiSlice = apiSlice.injectEndpoints({
         }),
         deleteTeamEmblem: builder.mutation({
             query: req => ({
-                url: `/teams/team/${req.entityId}/emblem/${req.artwork.id}/remove`,
+                url: `/teams/team/${req.entityId}/artwork/emblem/${req.artwork.id}`,
                 method: 'DELETE',
             }),
             invalidatesTags: [teamTag],
@@ -89,7 +89,7 @@ export const teamApiSlice = apiSlice.injectEndpoints({
         }),
         deleteTeamFanart: builder.mutation({
             query: req => ({
-                url: `/teams/team/${req.entityId}/fanart/${req.artwork.id}/remove`,
+                url: `/teams/team/${req.entityId}/artwork/fanart/${req.artwork.id}`,
                 method: 'DELETE',
             }),
             invalidatesTags: [teamTag],
@@ -100,7 +100,7 @@ export const teamApiSlice = apiSlice.injectEndpoints({
         }),
         deleteTeam: builder.mutation({
             query: teamId => ({
-                url: `/teams/team/${teamId}/delete`,
+                url: `/teams/team/${teamId}`,
                 method: 'DELETE',
             }),
             invalidatesTags: [teamTag],

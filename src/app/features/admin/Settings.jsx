@@ -2,6 +2,7 @@ import React, {useEffect, useState} from "react";
 import {
     useFetchSettingsQuery,
     useGetLogLevelQuery,
+    useGetSupportedLogLevelsQuery,
     useSetLogLevelMutation,
     useUpdateSettingsMutation
 } from "../../slices/api/adminApiSlice";
@@ -12,29 +13,32 @@ import {useDispatch, useSelector} from "react-redux";
 import {
     addFFmpegAdditionalArg,
     addNewFFmpegBaseArg,
+    ARTWORK_LOCATION,
+    BACKUP_LOCATION,
     deleteFFmpegAdditionalArg,
     deleteFFmpegBaseArg,
     editSettings,
-    loadSettings,
-    moveFFmpegAdditionalArg,
-    moveFFmpegBaseArg,
-    selectEditedSettings,
-    selectUploadSettings,
-    ARTWORK_LOCATION,
-    BACKUP_LOCATION,
     FFMPEG_ADD_ARGS,
     FFMPEG_BASE_ARGS,
+    FLARESOLVERR_TIMEOUT,
+    FLARESOLVERR_URL,
+    loadSettings,
     LOG_FILE,
+    moveFFmpegAdditionalArg,
+    moveFFmpegBaseArg,
     PRUNE_VIDEOS,
     REFRESH_DATASOURCES,
+    selectAutostartEnabled,
+    selectEditedSettings,
+    selectUploadSettings,
     UNPROTECTED_IP,
     VIDEO_EXPIRE_DAYS,
     VIDEO_LOCATION,
-    VPN_HEARTBEAT,
-    VPN_AUTOSTART, selectAutostartEnabled, FLARESOLVERR_URL, FLARESOLVERR_TIMEOUT
+    VPN_AUTOSTART,
+    VPN_HEARTBEAT
 } from "../../slices/settingsSlice";
 import {ApplicationSetting} from "./ApplicationSetting";
-import {CenteredSpinner, FillSpinner} from "../../components/Spinner";
+import {CenteredSpinner, FillSpinner, SmallSpinner} from "../../components/Spinner";
 import {ErrorMessage} from "../../components/ErrorMessage";
 import {ResetButton} from "../../components/controls/ResetButton";
 import cronstrue from "cronstrue";
@@ -126,16 +130,13 @@ export const Settings = () => {
     }
     const onResetSettings = () => dispatch(loadSettings(settings))
     const onSaveSettings = async () => {
-        console.log('updating settings...', uploadSettings)
+        console.log('updating settings...')
         await updateSettings(uploadSettings)
-        console.log('done updating settings')
+        console.log('... done updating settings')
     }
     const onChangeLogLevel = (e, level) => {
         console.log('setting log level to:', level)
-        let logLevel = {
-            configuredLevel: level
-        }
-        setLogLevel(logLevel)
+        setLogLevel({level})
     }
     const onDeleteFFmpegBaseArg = (arg) => dispatch(deleteFFmpegBaseArg(arg))
     const onMoveFFmpegBaseArg = (from, to) => dispatch(moveFFmpegBaseArg({from, to}))
@@ -191,9 +192,39 @@ export const Settings = () => {
         }
         dispatch(editSettings({field: FLARESOLVERR_TIMEOUT, value}))
     }
+    const getLogLevelOptions = (data) => {
+        if (!data) return
+        let {_embedded: entity} = data
+
+        return entity?.log_levels.map(level => level.level)
+            .map(lvl => <Option key={lvl} value={lvl}>{lvl}</Option>)
+    }
 
     // hooks
     const dispatch = useDispatch()
+
+    let {
+        data: supportedLevels,
+        isLoading: isSupportedLoading,
+        isError: isSupportedError,
+        error: supportedError
+    } = useGetSupportedLogLevelsQuery()
+
+    let {
+        data: logLevel,
+        isLoading: isLoadingLogLevel,
+        isError: isLogLevelError,
+        error: logLevelError
+    } = useGetLogLevelQuery()
+
+    let [
+        setLogLevel, {
+            isLoading: isSettingLogLevel,
+            isError: isSetLogLevelError,
+            error: setLogLevelError
+        }
+    ] = useSetLogLevelMutation()
+
     let {
         data: settings,
         isLoading,
@@ -201,6 +232,7 @@ export const Settings = () => {
         isError,
         error
     } = useFetchSettingsQuery()
+
     let [
         updateSettings, {
             data: updatedSettings,
@@ -210,19 +242,6 @@ export const Settings = () => {
             error: updateError
         }
     ] = useUpdateSettingsMutation()
-    let {
-        data: logLevel,
-        isLoading: isLoadingLogLevel,
-        isError: isLogLevelError,
-        error: logLevelError
-    } = useGetLogLevelQuery()
-    let [
-        setLogLevel, {
-            isLoading: isSettingLogLevel,
-            isError: isSetLogLevelError,
-            error: setLogLevelError
-        }
-    ] = useSetLogLevelMutation()
 
     // toast messages
     useEffect(() => {
@@ -236,33 +255,38 @@ export const Settings = () => {
         }
         if (isUpdateSuccess) {
             toast('Settings updated successfully')
-            console.log('updated settings with', updatedSettings)
         }
         if (isSuccess) {
             dispatch(loadSettings(settings))
         }
         if (isLogLevelError) {
-            let msg = 'Error changing log level: ' + getToastMessage(logLevelError)
+            let msg = getToastMessage(logLevelError)
             toast.error(msg)
         }
         if (isSetLogLevelError) {
             let msg = 'Error changing log level: ' + getToastMessage(setLogLevelError)
             toast.error(msg)
         }
+        if (isSupportedError) {
+            let msg = 'Could not retrieve supported log levels: ' + getToastMessage(supportedError)
+            toast.error(msg)
+        }
     }, [dispatch, error, isError, isSuccess, isUpdateError, isUpdateSuccess,
         settings, updateError, updatedSettings, isLogLevelError, logLevelError,
-        isSetLogLevelError, setLogLevelError
+        isSetLogLevelError, setLogLevelError, isSupportedError, supportedError
     ])
 
     // state
+    let isInFlight = isLoading || isUpdating
+    let isLogLevelInFlight = isLoadingLogLevel || isSettingLogLevel || isSupportedLoading
+
     let [newFFmpegBaseArg, setNewFFmpegBaseArg] = useState('')
     let [newFFmpegAddArg, setNewFFmpegAddArg] = useState('')
     let editedSettings = useSelector(state => selectEditedSettings(state))
-    let uploadSettings = useSelector(state => selectUploadSettings(state))
-
-    let isInFlight = isLoading || isUpdating
-    let isLogLevelInFlight = isLoadingLogLevel || isSettingLogLevel
     let autoStartEnabled = useSelector(state => selectAutostartEnabled(state))
+
+    let uploadSettings = useSelector(state => selectUploadSettings(state))
+    let logLevels = isLogLevelInFlight ? <SmallSpinner/> : getLogLevelOptions(supportedLevels)
 
     setBackgroundImage('none')
     return (
@@ -295,13 +319,8 @@ export const Settings = () => {
                                                 disabled={isLogLevelError}
                                                 placeholder={'Select log level'}
                                                 onChange={onChangeLogLevel}
-                                                selectedValue={logLevel['configuredLevel']}>
-                                            <Option value={"OFF"}>OFF</Option>
-                                            <Option value={"ERROR"}>ERROR</Option>
-                                            <Option value={"WARN"}>WARN</Option>
-                                            <Option value={"INFO"}>INFO</Option>
-                                            <Option value={"DEBUG"}>DEBUG</Option>
-                                            <Option value={"TRACE"}>TRACE</Option>
+                                                selectedValue={logLevel.level}>
+                                            {logLevels}
                                         </Select>
                                 }
                             </SettingContainer>

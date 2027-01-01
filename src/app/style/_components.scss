@@ -228,10 +228,6 @@
   width: 30rem;
   min-width: 350px;
 
-  & > img {
-    height: 8em;
-  }
-
   .Message-description-container {
     padding: 0 3em;
 
@@ -291,7 +287,7 @@
       margin: 5rem;
       min-width: 50%;
       width: 60rem;
-      max-height: 50rem;
+      max-height: 40rem;
       height: 50%;
       background-color: colors.$appBg;
       border: 1px solid colors.$border;
@@ -312,9 +308,9 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 3rem 2rem;
-      height: 30vh;
+      max-height: 30vh;
       overflow: hidden;
+      padding: 3rem;
     }
 
     .Modal-footer {

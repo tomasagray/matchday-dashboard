@@ -4,7 +4,7 @@ import {formatArtworkData, getUploadArtwork, updateSelectedArtwork} from "../uti
 
 export const competitionAdapter = createEntityAdapter()
 export const editedCompetition = {
-    id: null,
+    id: '',
     name: {
         synonyms: []
     },
