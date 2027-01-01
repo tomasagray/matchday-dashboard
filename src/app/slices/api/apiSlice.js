@@ -1,5 +1,6 @@
 import {createApi, fetchBaseQuery} from "@reduxjs/toolkit/query/react"
 import properties from "../../properties"
+import {JsonHeaders} from "../../constants";
 
 
 const {baseUrl} = properties
@@ -69,5 +70,16 @@ export const apiSlice = createApi({
         },
     }),
     tagTypes,
-    endpoints: () => ({})
+    endpoints: (builder) => ({
+        getServerInfo: builder.query({
+            query: (url) => ({
+                url,
+                headers: JsonHeaders,
+            }),
+        }),
+    })
 })
+
+export const {
+    useLazyGetServerInfoQuery
+} = apiSlice
